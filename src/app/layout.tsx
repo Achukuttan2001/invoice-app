@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const display = Cormorant_Garamond({ variable: "--font-display", subsets: ["latin"], weight: ["300","400","600"] });
+const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"], weight: ["300","400","500"] });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +18,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-[var(--warm-white)] text-[var(--text-body)]">
+        <header className="sticky top-0 z-40 backdrop-blur bg-[rgba(255,252,247,0.92)] border-b border-[rgba(196,133,90,0.15)]">
+          <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+            <a href="/" className="font-[var(--font-display)] text-[1.3rem] font-semibold text-[var(--ink)]">Land<span className="text-[var(--clay)]">Care</span></a>
+            <ul className="hidden md:flex gap-6 text-[0.88rem] uppercase tracking-wider text-[var(--stone)]">
+              <li><a className="hover:text-[var(--clay)]" href="/invoices">Invoices</a></li>
+              <li><a className="hover:text-[var(--clay)]" href="/invoices/new">New Invoice</a></li>
+              <li><a className="hover:text-[var(--clay)]" href="/companies">Companies</a></li>
+            </ul>
+            <a href="/invoices/new" className="bg-[var(--clay)] text-white px-4 py-2 text-[0.85rem] uppercase tracking-wider hover:bg-[var(--clay-dark)]">Create</a>
+          </nav>
+        </header>
+        <div className="flex-1">{children}</div>
+        <footer className="mt-12 border-t border-[rgba(196,133,90,0.15)] py-8 text-center text-sm text-[var(--stone)]">© {new Date().getFullYear()} LandCare</footer>
+      </body>
     </html>
   );
 }

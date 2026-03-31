@@ -1,4 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Invoice Generator (India GST, Tally-style)
+
+This is a Next.js + TypeScript app for generating service invoices in India with GST. It supports:
+
+- Multiple companies (no mandatory fields)
+- Financial year-based invoice numbering
+- Per-line GST taxes (CGST/SGST or IGST) based on Place of Supply
+- Tally-like print layout with A4 print CSS
+
+## Quick start
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000.
+
+- Add your companies at /companies
+- Create a new invoice at /invoices/new
+- Use the Print button for a Tally-like print view
+
+## Notes
+- Data is stored locally in your browser (localStorage) for the MVP.
+- No field is mandatory; enter what you have.
+- Numbering resets per financial year (Apr–Mar). Prefix is configurable per company.
+
+## Roadmap
+- PDF export via server rendering
+- Clients & Services masters with SAC helpers
+- Email/share, Postgres persistenceThis is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
